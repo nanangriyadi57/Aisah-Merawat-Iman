@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Cahaya Hati Aisyah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #E0F7FA;
+            --color-text-primary: #004D40;
+            --color-text-secondary: #00796B;
+            --color-heading: #00695C;
+            --color-light-glow: rgba(255,255,153,0.8);
+            --color-bright-glow: rgba(255,235,59,0.95);
+            --color-button-bg: #FFB300;
+            --color-button-text: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text-primary);
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Lora', serif;
+            color: var(--color-heading);
+        }
+
+        .cahaya-iman {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--color-light-glow) 0%, rgba(224,247,250,0) 70%);
+            box-shadow: 0 0 20px 5px rgba(255,255,153,0.6);
+            transition: all 0.7s ease-in-out;
+            animation: pulse-dim 5s infinite ease-in-out;
+        }
+
+        .cahaya-iman.terang {
+            transform: scale(1.1);
+            background: radial-gradient(circle, var(--color-bright-glow) 0%, rgba(224,247,250,0) 70%);
+            box-shadow: 0 0 40px 20px rgba(255,235,59,0.8);
+            animation: pulse-bright 4s infinite ease-in-out;
+        }
+
+        @keyframes pulse-dim {
+            0%, 100% { box-shadow: 0 0 20px 5px rgba(255,255,153,0.6); }
+            50% { box-shadow: 0 0 30px 10px rgba(255,255,153,0.8); }
+        }
+
+        @keyframes pulse-bright {
+            0%, 100% { box-shadow: 0 0 40px 20px rgba(255,235,59,0.8); transform: scale(1.1); }
+            50% { box-shadow: 0 0 55px 25px rgba(255,235,59,0.9); transform: scale(1.15); }
+        }
+
+        .content-area {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .content-area.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .button-nav {
+            background-color: var(--color-button-bg);
+            color: var(--color-button-text);
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .button-nav:hover {
+            transform: translateY(-2px);
+            background-color: #FBC02D;
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+        }
+        
+        .button-nav:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body class="bg-[--color-bg] text-[--color-text-primary]">
+    <div class="container mx-auto px-4 py-8 md:py-12 max-w-4xl">
+        
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-[--color-heading] mb-2">Petualangan Cahaya Hati Aisyah ✨</h1>
+            <p class="text-lg md:text-xl text-[--color-text-secondary]">Sebuah Kisah Sederhana tentang Iman</p>
+        </header>
+
+        <main>
+            <!-- Visualisasi Cahaya Iman -->
+            <div class="flex justify-center items-center mb-10 h-48">
+                <div id="cahaya-iman-visual" class="cahaya-iman"></div>
+            </div>
+
+            <!-- Area untuk menampilkan konten cerita -->
+            <section id="content-display-wrapper" class="bg-white/70 rounded-2xl p-6 md:p-8 min-h-[400px] shadow-lg backdrop-blur-sm flex flex-col justify-between">
+                <div id="content-area" class="content-area">
+                </div>
+            </section>
+
+            <!-- Kontrol Navigasi -->
+            <div class="flex justify-center items-center gap-4 mt-8">
+                <button id="prev-btn" class="button-nav">⏪ Balik</button>
+                <button id="next-btn" class="button-nav">Lanjut ⏩</button>
+            </div>
+        </main>
+
+        <footer class="text-center mt-12">
+            <p class="text-sm text-[--color-text-secondary]">&copy; 2025 | Buku Cerita Digital</p>
+        </footer>
+    </div>
+
+    <script>
+        // Data cerita per halaman
+        const storyData = [
+            {
+                content: `
+                    <h3 class="text-2xl font-semibold mb-4 text-center">Halaman 1</h3>
+                    <p class="text-center text-base leading-relaxed mb-4">Di dalam dada Aisyah, ada sebuah bola lampu kecil yang bersinar, namanya <b>cahaya iman</b>. Kadang, cahayanya terang sekali, seperti lampu di ruangan terang benderang. Tapi kadang juga bisa meredup, seperti lampu yang hampir kehabisan baterai. 🔋</p>
+                    <p class="text-center text-base leading-relaxed">Aisyah bingung, "Bagaimana ya, caranya supaya lampu hatiku terang terus?" Ia pun bertanya pada ayah dan ibunya. ${''}</p>
+                `,
+                lightState: 'dim'
+            },
+            {
+                content: `
+                    <h3 class="text-2xl font-semibold mb-4 text-center">Halaman 2</h3>
+                    <p class="text-center text-base leading-relaxed">"Cara pertama, Aisyah, adalah dengan <b>membaca Al-Qur'an</b>," kata ayahnya. "Al-Qur'an itu seperti men-charge baterai hati kita. Setiap hurufnya adalah energi yang membuat lampumu menyala lagi!" 📖 ${''}</p>
+                    <p class="text-center text-base leading-relaxed">Aisyah pun mulai membaca Al-Qur'an, walaupun cuma satu ayat sehari. Perlahan, hatinya terasa hangat, dan cahayanya kembali terang. ✨</p>
+                `,
+                lightState: 'bright'
+            },
+            {
+                content: `
+                    <h3 class="text-2xl font-semibold mb-4 text-center">Halaman 3</h3>
+                    <p class="text-center text-base leading-relaxed">Ibunya menambahkan, "Jangan lupa <b>berdzikir</b>. Mengucap nama Allah seperti mengisi 'air' ke tangki mobil. Mobil tidak akan jalan tanpa bensin!" ⛽️ ${''}</p>
+                    <p class="text-center text-base leading-relaxed">Aisyah sekarang suka mengucap 'Subhanallah' atau 'Alhamdulillah' sambil bermain. Setiap kali ia melakukannya, cahayanya terasa semakin kuat! 💪</p>
+                `,
+                lightState: 'bright'
+            },
+            {
+                content: `
+                    <h3 class="text-2xl font-semibold mb-4 text-center">Halaman 4</h3>
+                    <p class="text-center text-base leading-relaxed">Tapi hati-hati, ada hal-hal yang seperti badai! "Badai itu adalah <b>perbuatan buruk</b>," kata ibunya. "Setiap kali kita bohong, marah, atau nakal, badai itu datang dan mencoba mematikan lampu kita." 🌪️ ${''}</p>
+                    <p class="text-center text-base leading-relaxed">Aisyah pun belajar untuk tidak berbohong dan tidak marah-marah. Ia melindungi cahayanya dari badai nakal itu. 🛡️</p>
+                `,
+                lightState: 'dim'
+            },
+            {
+                content: `
+                    <h3 class="text-2xl font-semibold mb-4 text-center">Halaman 5</h3>
+                    <p class="text-center text-base leading-relaxed">Untuk membuat cahayanya semakin terang, Aisyah sering pergi ke sekolah mengaji. "Di <b>majelis ilmu</b>, kita bisa menyalakan lampu dari obor yang besar," kata gurunya. 🔥 ${''}</p>
+                    <p class="text-center text-base leading-relaxed">Aisyah bertemu teman-teman baru yang juga menjaga cahaya mereka. Bersama-sama, mereka membuat cahaya hati mereka lebih terang dari sebelumnya. 🤝</p>
+                `,
+                lightState: 'bright'
+            },
+            {
+                content: `
+                    <h3 class="text-2xl font-semibold mb-4 text-center">Halaman 6</h3>
+                    <p class="text-center text-base leading-relaxed">Ayah Aisyah memeluknya dan berkata, "Cahaya itu sangat penting, Nak. Suatu hari, ia akan menjadi <b>satu-satunya penerangmu</b> di alam yang sangat gelap." 💡 ${''}</p>
+                    <p class="text-center text-base leading-relaxed">Aisyah sekarang tahu bahwa merawat cahaya iman itu seru dan menyenangkan. Ia tersenyum, hatinya terasa hangat dan terang. ✨</p>
+                `,
+                lightState: 'bright'
+            }
+        ];
+
+        let currentPage = 0;
+        const contentArea = document.getElementById('content-area');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const cahayaVisual = document.getElementById('cahaya-iman-visual');
+
+        function updateStorybook() {
+            // Mulai transisi fade-out dan slide-up
+            contentArea.classList.remove('visible');
+
+            setTimeout(() => {
+                // Update konten dan visual
+                contentArea.innerHTML = storyData[currentPage].content;
+                
+                if (storyData[currentPage].lightState === 'bright') {
+                    cahayaVisual.classList.add('terang');
+                } else {
+                    cahayaVisual.classList.remove('terang');
+                }
+
+                // Perbarui status tombol
+                prevBtn.disabled = currentPage === 0;
+                nextBtn.disabled = currentPage === storyData.length - 1;
+
+                // Mulai transisi fade-in
+                contentArea.classList.add('visible');
+            }, 500); // Sesuaikan dengan durasi transisi CSS
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 0) {
+                currentPage--;
+                updateStorybook();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentPage < storyData.length - 1) {
+                currentPage++;
+                updateStorybook();
+            }
+        });
+
+        // Tampilkan halaman pertama saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStorybook();
+        });
+    </script>
+</body>
+</html>
